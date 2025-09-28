@@ -1,0 +1,68 @@
+USE LibraryDB;
+
+-- 1. INSERT DATA INTO TABLES
+
+-- Insert into Books
+INSERT INTO Books (title, author, publisher, category, available_copies)
+VALUES 
+('The Alchemist', 'Paulo Coelho', 'HarperCollins', 'Fiction', 5),
+('Clean Code', 'Robert C. Martin', 'Prentice Hall', 'Programming', 3),
+('Data Science 101', 'John Doe', 'OReilly', 'Education', 2);
+
+-- Insert into Members
+INSERT INTO Members (name, email, phone, address)
+VALUES
+('Likhitha Y', 'likhitha@example.com', '9876543210', 'Chittoor'),
+('Ravi Kumar', 'ravi.k@example.com', '9876501234', 'Bangalore'),
+('Priya Sharma', 'priya.s@example.com', NULL, 'Hyderabad'); -- phone is NULL
+
+-- Insert into Staff
+INSERT INTO Staff (name, email, role)
+VALUES
+('Anil Verma', 'anil.verma@example.com', 'Librarian'),
+('Sneha Rao', 'sneha.rao@example.com', 'Assistant');
+
+-- Insert into Loans
+INSERT INTO Loans (book_id, member_id, staff_id, loan_date, return_date, status)
+VALUES
+(1, 1, 1, '2025-09-20', NULL, 'Issued'),
+(2, 2, 2, '2025-09-21', '2025-09-25', 'Returned'),
+(3, 3, 1, '2025-09-22', NULL, 'Issued');
+
+
+-- 2. UPDATE STATEMENTS
+
+-- Update available copies after issuing a book
+UPDATE Books
+SET available_copies = available_copies - 1
+WHERE book_id = 1;
+
+-- Update phone number for a member
+UPDATE Members
+SET phone = '9999911111'
+WHERE member_id = 3;
+
+
+-- 3. DELETE STATEMENTS
+
+-- Delete a loan record (wrong entry)
+DELETE FROM Loans
+WHERE loan_id = 2;
+
+-- Delete a member (if needed)
+DELETE FROM Members
+WHERE member_id = 2;
+
+
+-- 4. NULL HANDLING EXAMPLES
+
+-- Insert with NULL phone number
+INSERT INTO Members (name, email, phone, address)
+VALUES ('Rahul Mehta', 'rahul.m@example.com', NULL, 'Delhi');
+
+-- Find all members without phone numbers
+SELECT * FROM Members WHERE phone IS NULL;
+
+-- Insert book without available_copies (defaults to 1)
+INSERT INTO Books (title, author, publisher, category)
+VALUES ('SQL Basics', 'Jane Smith', 'McGrawHill', 'Education');
